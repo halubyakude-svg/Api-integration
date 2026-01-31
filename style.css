@@ -1,0 +1,88 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #74ebd5, #9face6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    animation: bgAnimation 10s ease-in-out infinite alternate;
+}
+
+/* Background gradient animation */
+@keyframes bgAnimation {
+    0% { background: linear-gradient(to right, #74ebd5, #9face6); }
+    50% { background: linear-gradient(to right, #ff9a9e, #fad0c4); }
+    100% { background: linear-gradient(to right, #74ebd5, #9face6); }
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    width: 320px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transform: translateY(-50px);
+    opacity: 0;
+    animation: containerFade 1s forwards;
+}
+
+/* Container fade-in and slide animation */
+@keyframes containerFade {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+h1 {
+    color: #00796b;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeInText 1s forwards 0.5s; /* Delay for staggered effect */
+}
+
+/* Fade in text */
+@keyframes fadeInText {
+    to { opacity: 1; }
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Input focus animation */
+input:focus {
+    transform: scale(1.05);
+    box-shadow: 0 0 8px rgba(0, 121, 107, 0.6);
+    outline: none;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #00796b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+/* Button hover animation */
+button:hover {
+    background-color: #004d40;
+    transform: scale(1.05);
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 16px;
+    opacity: 0;
+    animation: fadeInText 1s forwards 1s; /* Fade in result after container */
+}
